@@ -1,0 +1,57 @@
+﻿@model WebApplication1.ViewModel.DiscountViewModel
+@{
+    var discounted = (List<WebApplication1.Models.Product>)ViewBag.Discounted;
+}
+
+<header class="admin-header">
+    <span class="eyebrow">Administration</span>
+    <h1>Discounts</h1>
+    <p>Manage SportWow discounts and storefront data.</p>
+</header>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<div class="discount-manager">
+    <form class="admin-card admin-form" asp-action="Discount" asp-route-id="" method="post">
+        <div asp-validation-summary="All" class="form-alert"></div>
+        <h3>Create a promotion</h3>
+        <div class="field-row">
+            <label>
+                Product
+                <select asp-for="Id" asp-items="ViewBag.Products">
+                    <option value="0">Choose a product</option>
+                </select>
+            </label>
+            <label>Discount (%) <input asp-for="Percent" type="number" /></label>
+        </div>
+        <div class="field-row">
+            <label>Start date <input asp-for="Start" type="date" data-picker /></label>
+            <label>End date <input asp-for="End" type="date" data-picker min="@DateTime.Today.ToString("yyyy-MM-dd")" /></label>
+        </div>
+        <button type="submit" class="button">Schedule discount</button>
+    </form>
+
+    <div class="admin-card">
+        <h3>Current promotions</h3>
+        @foreach (var p in discounted)
+        {
+            <div class="stock-alert">
+                <img src="@p.ImageUrl" alt="" />
+                <span>
+                    <strong>@p.Name · -@p.DiscountPercent%</strong>
+                    <small>@p.DiscountStart?.ToString("dd/MM/yyyy") – @p.DiscountEnd?.ToString("dd/MM/yyyy") @(p.IsOnSale ? "· Active" : "")</small>
+                </span>
+                <form asp-action="RemoveDiscount" asp-route-id="@p.Id" method="post">
+                    <button type="submit" class="button secondary compact">Remove</button>
+                </form>
+            </div>
+        }
+        @if (discounted.Count == 0)
+        {
+            <p>No promotions yet.</p>
+        }
+    </div>
+</div>

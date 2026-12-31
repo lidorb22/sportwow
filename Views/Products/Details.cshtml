@@ -1,0 +1,75 @@
+﻿@model WebApplication1.Models.Product
+@{
+    var specs = Model.Specifications.Split(new[] { '\n', ';' },
+        StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+
+<a class="back-link" asp-action="Index">‹ Back to shop</a>
+
+<div class="product-detail">
+    <div class="detail-image">
+        <img src="@Model.ImageUrl" alt="@Model.Name" />
+        @if (Model.IsOnSale)
+        {
+            <span class="discount-badge">Save @Model.DiscountPercent%</span>
+        }
+    </div>
+    <div class="detail-content">
+        <span class="eyebrow">@Model.Category?.Name</span>
+        <h1>@Model.Name</h1>
+        <div class="product-sold">@Model.SoldCount sold</div>
+        <p class="detail-description">@Model.Description</p>
+        <div class="detail-price">
+            <strong>$@Model.CurrentPrice.ToString("0.00")</strong>
+            @if (Model.IsOnSale)
+            {
+                <del>$@Model.Price.ToString("0.00")</del>
+                <span>Offer ends @(Model.DiscountEnd?.ToString("dd/MM"))</span>
+            }
+        </div>
+        <div class="stock-panel @(Model.Stock == 0 ? "out" : "")">
+            <i></i>
+            <div>
+                <strong>@(Model.Stock > 0 ? "In stock and ready to ship" : "Out of Stock")</strong>
+                <span>@(Model.Stock > 0 ? $"Only {Model.Stock} remaining" : "Check back soon for availability")</span>
+            </div>
+        </div>
+        @if (!User.IsInRole("Admin"))
+        {
+            <div class="detail-actions">
+                @if (Model.Stock > 0)
+                {
+                    <button type="button" class="button secondary" data-add="@Model.Id">Add to cart</button>
+                    <a class="button" asp-controller="Cart" asp-action="Checkout" asp-route-productId="@Model.Id">Buy now ›</a>
+                }
+                else
+                {
+                    <button type="button" class="button secondary" disabled>Add to cart</button>
+                    <button type="button" class="button" disabled>Buy now ›</button>
+                }
+            </div>
+        }
+        <div class="service-row">
+            <span><b>📦 Free delivery</b><small>On orders over $75</small></span>
+            <span><b>🛡 30-day returns</b><small>Simple and free</small></span>
+        </div>
+    </div>
+</div>
+
+<section class="spec-section">
+    <div>
+        <span class="eyebrow">Product details</span>
+        <h2>Built to perform</h2>
+        <p>Thoughtfully designed and tested for athletes who expect more from every session.</p>
+    </div>
+    <dl>
+        @foreach (var line in specs)
+        {
+            var parts = line.Split(':', 2, StringSplitOptions.TrimEntries);
+            <div>
+                <dt>@(parts.Length == 2 ? parts[0] : "Feature")</dt>
+                <dd>@parts[parts.Length - 1]</dd>
+            </div>
+        }
+    </dl>
+</section>

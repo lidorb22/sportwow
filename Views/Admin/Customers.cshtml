@@ -1,0 +1,24 @@
+﻿@model List<WebApplication1.ViewModel.CustomerRow>
+
+<header class="admin-header">
+    <span class="eyebrow">Administration</span>
+    <h1>Customers</h1>
+    <p>Manage SportWow customers and storefront data.</p>
+</header>
+
+<div class="admin-card customer-list">
+    @foreach (var c in Model)
+    {
+        <div>
+            <span class="customer-avatar">@($"{c.User.FirstName.FirstOrDefault()}{c.User.LastName.FirstOrDefault()}")</span>
+            <span><strong>@c.User.FirstName @c.User.LastName</strong><small>@c.User.Email</small></span>
+            <span><small>Orders</small><strong>@c.OrderCount</strong></span>
+            <span><small>Lifetime value</small><strong>$@c.Total.ToString("0.00")</strong></span>
+            <a asp-action="CustomerOrders" asp-route-id="@c.User.Id">View order history ›</a>
+        </div>
+    }
+    @if (Model.Count == 0)
+    {
+        <p>No registered customers yet.</p>
+    }
+</div>

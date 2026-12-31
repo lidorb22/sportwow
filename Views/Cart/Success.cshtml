@@ -1,0 +1,10 @@
+﻿@model WebApplication1.Models.Order
+
+<div class="result-page">
+    <div class="result-icon">✓</div>
+    <span class="eyebrow">Order @Model.Number</span>
+    <h1>Your order is confirmed</h1>
+    <p>Thanks, @Model.FirstName! We've received order @Model.Number.</p>
+    <a class="button" asp-controller="Orders" asp-action="Details" asp-route-id="@Model.Id">View order ›</a>
+    <a class="text-button" asp-controller="Products" asp-action="Index">Continue shopping</a>
+</div>

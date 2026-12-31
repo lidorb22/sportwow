@@ -1,0 +1,48 @@
+﻿@model List<WebApplication1.Models.Category>
+@{
+    var counts = (Dictionary<int, int>)ViewBag.Counts;
+}
+
+<header class="admin-header">
+    <span class="eyebrow">Administration</span>
+    <h1>Categories</h1>
+    <p>Manage SportWow categories and storefront data.</p>
+</header>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="admin-card category-manage">
+    @foreach (var c in Model)
+    {
+        <div>
+            <span class="category-icon">🏷</span>
+            <span>
+                <strong>@c.Name</strong>
+                <small>@counts.GetValueOrDefault(c.Id) products</small>
+                <details>
+                    <summary>Rename</summary>
+                    <form asp-action="SaveCategory" asp-route-id="@c.Id" method="post">
+                        <input name="name" value="@c.Name" />
+                        <button type="submit" class="button secondary compact">Save</button>
+                    </form>
+                </details>
+            </span>
+            <form asp-action="DeleteCategory" asp-route-id="@c.Id" method="post" data-confirm="Delete this category?">
+                <button type="submit" class="icon-button" title="Delete">🗑</button>
+            </form>
+        </div>
+    }
+</div>
+
+<form class="admin-card new-category" asp-action="SaveCategory" method="post">
+    <input type="hidden" name="id" value="0" />
+    <input name="name" placeholder="New category name" required />
+    <button type="submit" class="button">+ Add category</button>
+</form>

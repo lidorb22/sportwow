@@ -1,0 +1,77 @@
+﻿@model WebApplication1.ViewModel.CheckoutViewModel
+
+<div class="checkout-page">
+    <div class="checkout-top">
+        <a class="brand" asp-controller="Products" asp-action="Index"><span class="brand-mark">S</span>Sport<span class="brand-accent">Wow</span></a>
+        <span>🛡 Secure checkout</span>
+    </div>
+    <button type="button" class="back-link border-0 bg-transparent p-0" data-open-cart>‹ Return to cart</button>
+
+    <form class="checkout-grid" method="post" data-once>
+        <input type="hidden" asp-for="CheckoutId" />
+        <input type="hidden" asp-for="ProductId" />
+        <input type="hidden" asp-for="ShownTotal" />
+
+        <section>
+            <span class="eyebrow">Checkout</span>
+            <h1>Confirm your order</h1>
+            <p>Review your items and delivery details before payment.</p>
+            <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+            <div class="checkout-card">
+                <h3>Delivery details</h3>
+                <div class="field-row">
+                    <label>First name<input asp-for="FirstName" /><span asp-validation-for="FirstName"></span></label>
+                    <label>Last name<input asp-for="LastName" /><span asp-validation-for="LastName"></span></label>
+                </div>
+                <label>Street address<input asp-for="Street" /><span asp-validation-for="Street"></span></label>
+                <div class="field-row thirds">
+                    <label>City<input asp-for="City" /><span asp-validation-for="City"></span></label>
+                    <label>State<input asp-for="State" /><span asp-validation-for="State"></span></label>
+                    <label>ZIP code<input asp-for="ZipCode" /><span asp-validation-for="ZipCode"></span></label>
+                </div>
+            </div>
+            <div class="checkout-card payment-note">
+                <span>🛡</span>
+                <div>
+                    <h3>No card details required</h3>
+                    <p>This is a prototype checkout. Payment is simulated securely when you confirm.</p>
+                </div>
+            </div>
+        </section>
+
+        <aside class="order-summary">
+            <h2>Order summary</h2>
+            @foreach (var item in Model.Items)
+            {
+                var p = item.Product!;
+                <div class="summary-item">
+                    <img src="@p.ImageUrl" alt="" />
+                    <div>
+                        <strong>@p.Name</strong>
+                        <span>Qty @item.Quantity · $@p.CurrentPrice.ToString("0.00") each</span>
+                        @if (p.IsOnSale)
+                        {
+                            <span><del>$@p.Price.ToString("0.00")</del> -@p.DiscountPercent%</span>
+                        }
+                    </div>
+                    <b>$@((p.CurrentPrice * item.Quantity).ToString("0.00"))</b>
+                </div>
+            }
+            <div class="summary-total"><span>Total</span><strong>$@Model.ShownTotal.ToString("0.00")</strong></div>
+            <label>
+                Payment simulation
+                <select asp-for="PaymentResult">
+                    <option value="success">Successful payment</option>
+                    <option value="failure">Failed payment</option>
+                </select>
+            </label>
+            <button type="submit" class="button wide">Confirm payment ›</button>
+            <p class="legal-note">By confirming, you agree to our terms and returns policy.</p>
+        </aside>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,52 @@
+﻿@inject WebApplication1.Data.AppDbContext Db
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    int pending = Db.Orders.Count(o => o.Status == "Pending");
+    string Active(params string[] names) => names.Contains(action) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SportWow Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <a class="brand light" asp-controller="Admin" asp-action="Dashboard"><span class="brand-mark">S</span>Sport<span class="brand-accent">Wow</span></a>
+            <span class="admin-label">ADMIN WORKSPACE</span>
+            <nav>
+                <a class="@Active("Dashboard")" asp-controller="Admin" asp-action="Dashboard">▦ Dashboard</a>
+                <a class="@Active("Products", "ProductForm")" asp-controller="Admin" asp-action="Products">📦 Products</a>
+                <a class="@Active("Categories")" asp-controller="Admin" asp-action="Categories">🏷 Categories</a>
+                <a class="@Active("Discount")" asp-controller="Admin" asp-action="Discount">％ Discounts</a>
+                <a class="@Active("Customers", "CustomerOrders")" asp-controller="Admin" asp-action="Customers">👥 Customers</a>
+                <a class="@Active("Orders")" asp-controller="Admin" asp-action="Orders">
+                    🛒 Orders
+                    @if (pending > 0)
+                    {
+                        <span>@pending</span>
+                    }
+                </a>
+                <a asp-controller="Products" asp-action="Index">↗ View store</a>
+            </nav>
+            <div class="admin-profile">
+                <div>A</div>
+                <span><strong>@User.Identity?.Name</strong><small>Administrator</small></span>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" title="Logout">⎋</button>
+                </form>
+            </div>
+        </aside>
+        <main class="admin-main">@RenderBody()</main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

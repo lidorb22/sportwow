@@ -1,0 +1,38 @@
+﻿@model WebApplication1.ViewModel.LoginViewModel
+
+<div class="auth-page">
+    <section class="auth-visual">
+        <a class="brand light" asp-controller="Products" asp-action="Index"><span class="brand-mark">S</span>Sport<span class="brand-accent">Wow</span></a>
+        <div>
+            <span class="auth-kicker">Your game. Your pace.</span>
+            <h1>Everything you need<br />to move forward.</h1>
+            <p>Find better gear and more ways to play.</p>
+        </div>
+        <div class="auth-note">Items you add to your cart as a guest are kept when you sign in.</div>
+    </section>
+
+    <section class="auth-form-wrap">
+        <a class="back-link" asp-controller="Products" asp-action="Index">‹ Back to store</a>
+        <form class="auth-form" method="post">
+            <span class="eyebrow">Welcome back</span>
+            <h2>Sign in to your account</h2>
+            <p>Access your orders and your cart.</p>
+            <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+            <label>
+                Email address
+                <input asp-for="Email" type="email" placeholder="you@example.com" />
+                <span asp-validation-for="Email"></span>
+            </label>
+            <label>
+                Password
+                <input asp-for="Password" type="password" placeholder="Your password" />
+                <span asp-validation-for="Password"></span>
+            </label>
+            <label class="remember"><input asp-for="RememberMe" /> Remember me</label>
+
+            <button type="submit" class="button wide">Sign in ›</button>
+            <div class="form-switch">New to SportWow? <a asp-action="Register">Create an account</a></div>
+        </form>
+    </section>
+</div>

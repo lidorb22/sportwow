@@ -1,0 +1,45 @@
+﻿@using System.Globalization
+@model WebApplication1.ViewModel.DashboardViewModel
+
+<header class="admin-header">
+    <span class="eyebrow">Administration</span>
+    <h1>Dashboard</h1>
+    <p>Here's what's happening with SportWow today.</p>
+</header>
+
+<div class="admin-metrics">
+    <div><span class="metric-icon">🏷</span><small>Revenue</small><strong>$@Model.Revenue.ToString("N2")</strong><em>All time</em></div>
+    <div><span class="metric-icon m1">🛒</span><small>Orders</small><strong>@Model.OrderCount</strong><em>All time</em></div>
+    <div><span class="metric-icon m2">👥</span><small>Customers</small><strong>@Model.CustomerCount</strong><em>Registered</em></div>
+    <div><span class="metric-icon m3">📦</span><small>Low stock</small><strong>@Model.LowStock.Count</strong><em>Needs attention</em></div>
+</div>
+
+<div class="dashboard-grid">
+    <section class="admin-card">
+        <div class="card-heading">
+            <div><h3>Recent orders</h3><p>Latest customer activity</p></div>
+            <a asp-action="Orders">View all</a>
+        </div>
+        @foreach (var o in Model.RecentOrders)
+        {
+            <div class="admin-order">
+                <span><strong>@o.Number</strong><small>@o.CreatedAt.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</small></span>
+                <b>$@o.Total.ToString("0.00")</b>
+                <span class="status @o.Status.ToLower()">@o.Status</span>
+            </div>
+        }
+    </section>
+    <section class="admin-card">
+        <div class="card-heading">
+            <div><h3>Inventory alerts</h3><p>Products that need attention</p></div>
+        </div>
+        @foreach (var p in Model.LowStock.Take(5))
+        {
+            <div class="stock-alert">
+                <img src="@p.ImageUrl" alt="" />
+                <span><strong>@p.Name</strong><small>@(p.Stock == 0 ? "Out of stock" : $"{p.Stock} units left")</small></span>
+                <a asp-action="ProductForm" asp-route-id="@p.Id">Restock</a>
+            </div>
+        }
+    </section>
+</div>

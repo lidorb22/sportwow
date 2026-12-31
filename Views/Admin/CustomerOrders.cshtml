@@ -1,0 +1,33 @@
+﻿@using System.Globalization
+@model List<WebApplication1.Models.Order>
+
+<a class="back-link" asp-action="Customers">‹ Customers</a>
+<header class="admin-header">
+    <span class="eyebrow">Order history</span>
+    <h1>@ViewData["Customer"]</h1>
+</header>
+
+@foreach (var o in Model)
+{
+    <div class="admin-card">
+        <div class="card-heading">
+            <div>
+                <h3>@o.Number</h3>
+                <p>@o.CreatedAt.ToString("MMM d, yyyy", CultureInfo.InvariantCulture) · $@o.Total.ToString("0.00")</p>
+            </div>
+            <span class="status @o.Status.ToLower()">@o.Status</span>
+        </div>
+        @foreach (var i in o.Items)
+        {
+            <div class="stock-alert">
+                <img src="@i.ImageUrl" alt="" />
+                <span><strong>@i.ProductName</strong><small>Qty @i.Quantity</small></span>
+                <b>$@((i.UnitPrice * i.Quantity).ToString("0.00"))</b>
+            </div>
+        }
+    </div>
+}
+@if (Model.Count == 0)
+{
+    <p>This customer has no orders yet.</p>
+}

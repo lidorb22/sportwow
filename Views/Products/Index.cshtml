@@ -1,0 +1,88 @@
+﻿@model WebApplication1.ViewModel.CatalogViewModel
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<section class="hero">
+    <span class="eyebrow">Move better · Play harder</span>
+    <h1>Gear up for<br /><em>what's next.</em></h1>
+    <p>@Model.TotalProducts products in our store</p>
+    <a href="#catalog" class="button">Shop the collection</a>
+</section>
+
+<form id="catalog" asp-action="Index" asp-fragment="catalog" method="get">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">The collection</span>
+            <h2>Find your next edge</h2>
+        </div>
+        <input asp-for="Search" class="search-box" placeholder="🔍 Search products, sports, keywords..." />
+    </div>
+    <div class="catalog-layout">
+        <aside class="filters">
+            <div class="filter-title">
+                <strong>Filters</strong>
+                <a asp-action="Index" asp-fragment="catalog">Clear all</a>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Category</span>
+                <label class="check-row">
+                    <input type="radio" name="Category" value="" checked="@string.IsNullOrEmpty(Model.Category)" />
+                    All categories <small>@Model.TotalProducts</small>
+                </label>
+                @foreach (var c in Model.CategoryCounts)
+                {
+                    <label class="check-row">
+                        <input type="radio" name="Category" value="@c.Key" checked="@(Model.Category == c.Key)" />
+                        @c.Key <small>@c.Value</small>
+                    </label>
+                }
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Price range <strong>Up to $<span id="priceValue">@(Model.MaxPrice ?? 200)</span></strong></span>
+                <input type="range" name="MaxPrice" min="20" max="200" value="@(Model.MaxPrice ?? 200)" />
+                <div class="range-labels"><span>$20</span><span>$200+</span></div>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Shopping options</span>
+                <label class="check-row"><input asp-for="InStockOnly" /> In stock only</label>
+                <label class="check-row"><input asp-for="OnSaleOnly" /> On sale</label>
+            </div>
+            <div class="help-card">
+                <strong>✨ Not sure what fits?</strong>
+                <p>Our AI assistant is coming soon.</p>
+            </div>
+        </aside>
+
+        <div>
+            <div class="sort-row">
+                <span>Showing <strong>@Model.Products.Count</strong> results</span>
+                <label>
+                    Sort by
+                    <select asp-for="SortBy">
+                        <option value="">Name</option>
+                        <option value="popular">Most popular</option>
+                        <option value="price_asc">Price: low to high</option>
+                        <option value="price_desc">Price: high to low</option>
+                    </select>
+                </label>
+            </div>
+            @if (Model.Products.Count == 0)
+            {
+                <p class="text-center mt-5">No products found.</p>
+            }
+            <div class="product-grid">
+                @foreach (var product in Model.Products)
+                {
+                    <partial name="_ProductCard" model="product" />
+                }
+            </div>
+        </div>
+    </div>
+</form>

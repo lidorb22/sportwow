@@ -1,0 +1,46 @@
+﻿@model WebApplication1.Models.Product
+
+<article class="product-card">
+    <a class="product-image" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">
+        <img src="@Model.ImageUrl" alt="@Model.Name" />
+        @if (Model.IsOnSale)
+        {
+            <span class="discount-badge">@Model.DiscountPercent%</span>
+        }
+        @if (Model.Stock == 0)
+        {
+            <span class="stock-overlay">Out of stock</span>
+        }
+    </a>
+    <div class="product-card-body">
+        <div class="product-meta">
+            <span>@Model.Category?.Name</span>
+            <span>@(Model.Stock > 0 ? "In stock" : "Out of stock")</span>
+        </div>
+        <a class="product-name" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+        <div class="product-sold">@Model.SoldCount sold</div>
+        <div class="price-row">
+            <strong>$@Model.CurrentPrice.ToString("0.00")</strong>
+            @if (Model.IsOnSale)
+            {
+                <del>$@Model.Price.ToString("0.00")</del>
+                <small>Ends @(Model.DiscountEnd?.ToString("dd/MM"))</small>
+            }
+        </div>
+        @if (!User.IsInRole("Admin"))
+        {
+            <div class="card-actions">
+                @if (Model.Stock > 0)
+                {
+                    <button type="button" class="button secondary compact" data-add="@Model.Id">🛒 Add</button>
+                    <a class="button compact" asp-controller="Cart" asp-action="Checkout" asp-route-productId="@Model.Id">Buy now</a>
+                }
+                else
+                {
+                    <button type="button" class="button secondary compact" disabled>🛒 Add</button>
+                    <button type="button" class="button compact" disabled>Buy now</button>
+                }
+            </div>
+        }
+    </div>
+</article>

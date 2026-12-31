@@ -1,0 +1,54 @@
+﻿@model WebApplication1.ViewModel.RegisterViewModel
+
+<div class="auth-page">
+    <section class="auth-visual">
+        <a class="brand light" asp-controller="Products" asp-action="Index"><span class="brand-mark">S</span>Sport<span class="brand-accent">Wow</span></a>
+        <div>
+            <span class="auth-kicker">Your game. Your pace.</span>
+            <h1>Everything you need<br />to move forward.</h1>
+            <p>Find better gear and more ways to play.</p>
+        </div>
+        <div class="auth-note">Items you add to your cart as a guest are kept when you sign up.</div>
+    </section>
+
+    <section class="auth-form-wrap">
+        <a class="back-link" asp-controller="Products" asp-action="Index">‹ Back to store</a>
+        <form class="auth-form" method="post">
+            <span class="eyebrow">Join SportWow</span>
+            <h2>Create your account</h2>
+            <p>Get faster checkout and follow your orders.</p>
+            <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+            <div class="field-row">
+                <label>
+                    First name
+                    <input asp-for="FirstName" placeholder="Alex" />
+                    <span asp-validation-for="FirstName"></span>
+                </label>
+                <label>
+                    Last name
+                    <input asp-for="LastName" placeholder="Morgan" />
+                    <span asp-validation-for="LastName"></span>
+                </label>
+            </div>
+            <label>
+                Email address
+                <input asp-for="Email" type="email" placeholder="you@example.com" />
+                <span asp-validation-for="Email"></span>
+            </label>
+            <label>
+                Password
+                <input asp-for="Password" type="password" placeholder="Choose a password" />
+                <span asp-validation-for="Password"></span>
+            </label>
+            <label>
+                ConfirmPassword
+                <input asp-for="ConfirmPassword" type="password" placeholder="Choose a password" />
+                <span asp-validation-for="ConfirmPassword"></span>
+            </label>
+
+            <button type="submit" class="button wide">Create account ›</button>
+            <div class="form-switch">Already have an account? <a asp-action="Login">Sign in</a></div>
+        </form>
+    </section>
+</div>

@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SportWow</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="announcement">Free standard delivery on orders over $75 <span>•</span> Easy 30-day returns</div>
+    <header class="site-header">
+        <a class="brand" asp-controller="Products" asp-action="Index"><span class="brand-mark">S</span>Sport<span class="brand-accent">Wow</span></a>
+        <nav>
+            <a asp-controller="Products" asp-action="Index">Shop</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+            }
+            @if (User.IsInRole("Customer"))
+            {
+                <a asp-controller="Orders" asp-action="Index">My Orders</a>
+            }
+        </nav>
+        <div class="header-actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span class="hello">Hi, @User.Identity.Name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                    <button type="submit" class="button secondary compact">Logout</button>
+                </form>
+            }
+            else
+            {
+                <a class="icon-button" asp-controller="Account" asp-action="Login" aria-label="Sign in">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4" /><path d="M4.5 21a7.5 7.5 0 0 1 15 0" /></svg>
+                </a>
+            }
+            @if (!User.IsInRole("Admin"))
+            {
+                <button type="button" class="icon-button" data-open-cart aria-label="Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20.5 8H6.1" /><circle cx="10" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>
+                    <span id="cartCount"></span>
+                </button>
+            }
+        </div>
+    </header>
+
+    <main class="page">@RenderBody()</main>
+    <footer class="site-footer">&copy; 2027 SportWow</footer>
+
+    @if (!User.IsInRole("Admin"))
+    {
+        <div id="cartScrim" class="drawer-scrim" data-close hidden></div>
+        <aside id="cartDrawer" class="drawer">
+            @Html.AntiForgeryToken()
+            <div id="cartBody" class="drawer-body"></div>
+        </aside>
+    }
+
+    @if (!User.IsInRole("Admin"))
+    {
+        <button type="button" class="ai-fab" id="aiOpen">✨ Ask Wow</button>
+        <div id="aiScrim" class="drawer-scrim" hidden></div>
+        <aside id="aiDrawer" class="drawer ai-drawer">
+            @Html.AntiForgeryToken()
+            <div class="drawer-header ai-header">
+                <div class="ai-avatar">✨</div>
+                <div><h2>Wow Assistant</h2><span class="online"><i></i> Online</span></div>
+                <button type="button" class="icon-button" data-ai-close>✕</button>
+            </div>
+            <div class="ai-chat">
+                <div class="message">Hi! I can help you find the right gear or compare products. What are you shopping for?</div>
+            </div>
+            <div class="suggestions">
+                <button type="button" data-ask="Recommend fitness gear">Recommend fitness gear</button>
+                <button type="button" data-fill="Compare ">Compare two products</button>
+                <button type="button" data-ask="Find swimming gear">Find swimming gear</button>
+            </div>
+            <form class="chat-input">
+                <input maxlength="500" placeholder="Ask about products..." />
+                <button type="submit">›</button>
+            </form>
+        </aside>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/ai.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

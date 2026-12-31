@@ -1,0 +1,17 @@
+﻿@model int
+@{
+    var (title, text) = Model switch
+    {
+        404 => ("Page not found", "The page or product you're looking for doesn't exist."),
+        400 => ("Invalid request", "The request couldn't be processed. Refresh the page and try again."),
+        _ => ("Something went wrong", "An unexpected error occurred. Please try again.")
+    };
+}
+
+<div class="result-page">
+    <div class="result-icon failure">!</div>
+    <span class="eyebrow">Error @Model</span>
+    <h1>@title</h1>
+    <p>@text</p>
+    <a class="button" asp-controller="Products" asp-action="Index">Back to store ›</a>
+</div>

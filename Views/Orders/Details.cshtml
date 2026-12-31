@@ -1,0 +1,55 @@
+﻿@using System.Globalization
+@model WebApplication1.Models.Order
+@{
+    var statuses = new[] { "Pending", "Processing", "Shipped", "Delivered" };
+    int current = Array.IndexOf(statuses, Model.Status);
+    var labels = new[] { "Order placed", "Processing", "Shipped", "Delivered" };
+    var dates = new DateTime?[] { Model.CreatedAt, Model.ProcessingAt, Model.ShippedAt, Model.DeliveredAt };
+}
+
+<div class="orders-page">
+    <a class="back-link" asp-action="Index">‹ All orders</a>
+
+    <div class="orders-heading">
+        <div>
+            <span class="eyebrow">Order details</span>
+            <h1>Order @Model.Number</h1>
+            <p>Placed on @Model.CreatedAt.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</p>
+        </div>
+        <span class="status @Model.Status.ToLower()">@Model.Status</span>
+    </div>
+
+    <div class="tracking">
+        @for (int i = 0; i < labels.Length; i++)
+        {
+            <div class="@(i <= current ? "active" : "")">
+                <i>@(i <= current ? "✓" : "")</i>
+                <b>@labels[i]</b>
+                <span>@dates[i]?.ToString("MMM d", CultureInfo.InvariantCulture)</span>
+            </div>
+        }
+    </div>
+
+    <div class="order-detail-grid">
+        <section class="checkout-card">
+            <h3>Items in this order</h3>
+            @foreach (var item in Model.Items)
+            {
+                <div class="summary-item">
+                    <img src="@item.ImageUrl" alt="" />
+                    <div>
+                        <strong>@item.ProductName</strong>
+                        <span>Qty @item.Quantity · @item.Product?.Category?.Name</span>
+                    </div>
+                    <b>$@((item.UnitPrice * item.Quantity).ToString("0.00"))</b>
+                </div>
+            }
+        </section>
+        <aside class="checkout-card">
+            <h3>Delivery address</h3>
+            <p>@Model.FirstName @Model.LastName<br />@Model.Street<br />@Model.City, @Model.State @Model.ZipCode</p>
+            <hr />
+            <div class="summary-total"><span>Total</span><strong>$@Model.Total.ToString("0.00")</strong></div>
+        </aside>
+    </div>
+</div>
